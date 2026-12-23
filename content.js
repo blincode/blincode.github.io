@@ -3,8 +3,8 @@
 // name in images, e.g. images: ["slide1.png", "slide2.png"]
 const SITE = {
   // Colour theme: "salmon", "sage", "orange" or "earth"
-  theme: "salmon",
-  initials: "YN",
+  theme: "sage",
+  initials: "FL",
   name: "Your Name",
   role: "Aspiring product manager",
   tags: ["Game dev", "Artist", "UX", "Marketing"],
