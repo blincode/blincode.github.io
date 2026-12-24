@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fefae0;--ink:#283618;--a:#e9c99a;--b:#dda15e;--c:#bc6c25;--card:#fffdf0}
+[data-theme=ocean]{--paper:#fdf0d5;--ink:#003049;--a:#b9d3e3;--b:#8fb4cc;--c:#c1121f;--card:#fff8ea}
+[data-theme=salmon]{--paper:#f8ebe4;--ink:#4a231d;--a:#f4c4b6;--b:#eda595;--c:#e58c7c;--card:#fdf5f0}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+a{color:inherit}a:focus-visible{outline:3px dashed var(--ink);outline-offset:6px}
+header{background:var(--card);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px;border-bottom:5px solid var(--ink)}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.box,.pill,.card{border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.box,.pill{display:inline-block;padding:4px 14px;font-weight:700;text-decoration:none;background:var(--a)}
+.logo{background:var(--lilac);font-size:1.4rem}
+.pill{border-radius:99px;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.pill:nth-child(even){background:var(--b)}
+.hero{padding:56px 20px}
+.wrap{max-width:880px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+h1{font-size:clamp(3rem,14vw,6.5rem);line-height:1;text-transform:uppercase;letter-spacing:.04em;margin:36px 0 20px;overflow-wrap:anywhere}
+h2{text-transform:uppercase;letter-spacing:.05em;margin:0 0 20px;line-height:1.2}
+section{padding:40px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.card{display:block;padding:20px;text-decoration:none;background:var(--card)}
+.card h3{margin:0;line-height:1.25}
+img{max-width:100%;display:block;margin:0 0 24px;border:4px solid var(--ink)}
+.card img{margin-bottom:14px}
+p{white-space:pre-line}
+.card{display:flex;flex-direction:column}
+.card>a{text-decoration:none;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.tag{font:700 .8rem "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--a);border:3px solid var(--ink);padding:4px 10px;cursor:pointer}
+.tag[aria-pressed=true]{background:var(--c)}
+.tag:focus-visible,input:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:4px solid var(--ink);padding:10px 14px;margin-bottom:8px}
+.skills{min-height:160px;padding:24px;font-weight:700}
+.skills span{display:inline-block}
+.skills span:not(:last-child)::after{content:"•";margin:0 12px}
+[hidden]{display:none!important}
+h1.giant{font-size:clamp(3rem,15vw,9rem);text-align:center;margin:0;padding:28px 12px;border-bottom:4px solid var(--ink)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border-bottom:4px solid var(--ink)}
+.split>div{padding:36px 20px}
+.split>.sun{min-height:220px;padding:0;background:radial-gradient(circle at 100% 100%,var(--c) 0 35%,var(--b) 35% 62%,var(--a) 62%)}
+.cta{background:var(--c);border-radius:99px;padding:8px 24px;color:var(--paper)}
+h2.centre{text-align:center}
+select{width:100%;font:700 1rem "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--card);border:4px solid var(--ink);border-radius:0;padding:10px;margin-bottom:4px}
+select:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+#picker{margin-bottom:28px}
+.skillbox{background:var(--a);padding:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.cols h3{border-bottom:4px solid var(--ink);margin:0 0 10px}
+.cols ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<header></header>
+<main></main>
+<script src="content.js"></script>
+<script>
+const S = SITE, $ = q => document.querySelector(q);
+document.documentElement.dataset.theme = S.theme || "olive";
+const allTags = [...new Set(S.projects.flatMap(p => p.tags || []))];
+let picked = [];
+const chips = list => `<div class="tags">${list.map(t => `<button class="tag" data-tag="${t}" aria-pressed="${picked.includes(t)}">${t}</button>`).join("")}</div>`;
+const imgs = p => p.images.map((s, i) => `<img src="${s}" alt="${p.title}, image ${i + 1}">`).join("");
+function filter() {
+  if (!$("#picker")) return;
+  $("#picker").innerHTML = `<select id="pick" aria-label="Filter projects by tag"><option value="">Select a tag...</option>${allTags.filter(t => !picked.includes(t)).map(t => `<option>${t}</option>`).join("")}</select>${chips(allTags)}`;
+  let shown = 0;
+  document.querySelectorAll(".project").forEach((card, i) => {
+    card.hidden = !picked.every(t => (S.projects[i].tags || []).includes(t));
+    if (!card.hidden) shown++;
+    card.querySelectorAll(".tag").forEach(b => b.setAttribute("aria-pressed", picked.includes(b.dataset.tag)));
+  });
+  $("#none").hidden = shown > 0;
+}
+addEventListener("change", e => { if (e.target.id === "pick" && e.target.value) { picked.push(e.target.value); filter(); } });
+addEventListener("click", e => {
+  const t = e.target.dataset.tag;
+  if (!t) return;
+  picked = picked.includes(t) ? picked.filter(x => x !== t) : [...picked, t];
+  if (location.hash !== "#projects") location.hash = "projects";
+  filter();
+});
+function render() {
+  const h = location.hash.slice(1);
+  const p = S.projects.find(x => x.id === h);
+  document.title = (p ? p.title + " | " : "") + S.name;
+  $("header").innerHTML = `<a class="box logo" href="#top">${S.initials}</a><nav>${["about","projects","skills","contact"].map(x => `<a class="box" href="#${x}">${x[0].toUpperCase() + x.slice(1)}</a>`).join("")}</nav>`;
+  $("main").innerHTML = p ? `
+    <section class="wrap"><a class="box" href="#projects">Back to projects</a>
+    <h1 style="font-size:clamp(2rem,8vw,3.5rem)">${p.title}</h1><p>${p.summary}</p>${imgs(p)}
+    ${S.headings.map((t, i) => S.writeups[p.id]?.[i] ? `<h2>${t}</h2><p>${S.writeups[p.id][i]}</p>` : "").join("")}${chips(p.tags || [])}</section>` : `
+    <h1 class="giant">${S.name}</h1>
+    <div class="split"><div><h2>${S.role}</h2><div class="row">${S.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div></div><div class="sun"></div></div>
+    <section class="wrap" id="about"><h2>About</h2><p>${S.about}</p><a class="box cta" href="mailto:${S.email}">Contact me</a></section>
+    <section class="wrap" id="projects"><h2 class="centre">Projects</h2><div id="picker"></div><p id="none" hidden>No project has all of those tags. Tap a selected tag to remove it.</p><div class="grid">${S.projects.map(x => `<div class="card project"><a href="#${x.id}">${x.images[0] ? `<img src="${x.images[0]}" alt="">` : ""}<h3>${x.title}</h3><p>${x.summary}</p></a>${chips(x.tags || [])}</div>`).join("")}</div></section>
+    <section class="wrap" id="skills"><div class="box skillbox" style="display:block"><h2 class="centre">Skills</h2><div class="cols">${Object.entries(S.skills).map(([name, list]) => `<div><h3>${name}</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
+    <section class="wrap" id="contact"><h2>Contact</h2><div class="row"><a class="box" href="mailto:${S.email}">Email me</a>${S.linkedin ? `<a class="box" href="${S.linkedin}">LinkedIn</a>` : ""}</div></section>`;
+  filter();
+  const el = !p && h && document.getElementById(h);
+  el ? el.scrollIntoView() : scrollTo(0, 0);
+}
+addEventListener("hashchange", render); render();
+</script>
+</body>
+</html>
