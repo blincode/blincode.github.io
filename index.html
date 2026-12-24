@@ -57,7 +57,7 @@ select:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .cols ul{margin:0;padding-left:20px}
 .intro{text-align:center;padding:40px 20px}
 .intro .row{justify-content:center}
-.sun{height:140px;border-block:2px solid var(--ink);background:radial-gradient(circle at 50% 100%,var(--c) 0 70px,var(--b) 70px 130px,var(--a) 130px 200px,transparent 200px)}
+.mid{display:flex;flex-direction:column;justify-content:center}
 a.logo{background:none;border:0;box-shadow:none;text-decoration:none;font-size:2rem;font-weight:700;white-space:nowrap}
 header{padding:0 0 0 20px;border-bottom:2px solid var(--ink)}
 nav{gap:0;flex-wrap:wrap}
@@ -79,7 +79,6 @@ footer.cat{white-space:pre;font-size:clamp(1.1rem,4.5vw,1.6rem);line-height:1.2;
 // To add a picture or slide PNG: upload it next to this file and put its
 // name in images, e.g. images: ["slide1.png", "slide2.png"]
 const SITE = {
-  logo: "/•᷅•᷄\\੭",
   // Bottom art: "fish" or "cat"
   bottom: "fish",
   art: { fish: "𓆝 𓆟 𓆞 𓆝 𓆟", cat: "               ／＞　 フ\n               | 　_　_| \n          ／` ミ＿xノ \n         /　　　　 |\n        /　 ヽ　　 ﾉ\n        │　　|　|　|\n／￣|　　 |　|　|\n(￣ヽ＿_ヽ_)__)\n＼二)" },
@@ -146,14 +145,13 @@ function render() {
   const h = location.hash.slice(1);
   const p = S.projects.find(x => x.id === h);
   document.title = (p ? p.title + " | " : "") + S.name;
-  $("header").innerHTML = `<a class="logo" href="#top" aria-label="Home">${S.logo}</a><nav>${["about","projects","skills","contact"].map(x => `<a class="box" href="#${x}">${x[0].toUpperCase() + x.slice(1)}</a>`).join("")}</nav>`;
+  $("header").innerHTML = `<a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 100 48" width="100" height="48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40L17 8M61 8L74 40M24 22l9-5M45 17l9 5M82 17c10-7 19 3 10 11l-9 12"/><path stroke-width="8" d="M29 31h.1M49 31h.1"/></svg></a><nav>${["about","projects","skills","contact"].map(x => `<a class="box" href="#${x}">${x[0].toUpperCase() + x.slice(1)}</a>`).join("")}</nav>`;
   $("main").innerHTML = p ? `
     <section class="wrap"><a class="box" href="#projects">Back to projects</a>
     <h1 style="font-size:clamp(2rem,8vw,3.5rem)">${p.title}</h1><p>${p.summary}</p>${imgs(p)}
     ${S.headings.map((t, i) => S.writeups[p.id]?.[i] ? `<h2>${t}</h2><p>${S.writeups[p.id][i]}</p>` : "").join("")}${chips(p.tags || [])}</section>` : `
     <h1 class="giant">${S.name}</h1>
-    <div class="wrap intro"><h2>${S.role}</h2><div class="row">${S.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div></div>
-    <div class="sun"></div>
+    <div class="split"><div class="intro mid"><h2>${S.role}</h2><div class="row">${S.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div></div><div class="sun"></div></div>
     <section class="wrap" id="about"><h2>About</h2><p>${S.about}</p><a class="box cta" href="mailto:${S.email}">Contact me</a></section>
     <section class="wrap" id="projects"><h2 class="centre">Projects</h2><div id="picker"></div><p id="none" hidden>No project has all of those tags. Tap a selected tag to remove it.</p><div class="grid">${S.projects.map(x => `<div class="card project"><a href="#${x.id}">${x.images[0] ? `<img src="${x.images[0]}" alt="">` : ""}<h3>${x.title}</h3><p>${x.summary}</p></a>${chips(x.tags || [])}</div>`).join("")}</div></section>
     <section class="wrap" id="skills"><div class="box skillbox" style="display:block"><h2 class="centre">Skills</h2><div class="cols">${Object.entries(S.skills).map(([name, list]) => `<div><h3>${name}</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
