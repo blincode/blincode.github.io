@@ -5,26 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<!-- STYLE: how the page looks. CONTENT and SCRIPT are further down. -->
 <style>
+/* COLOURS. --paper = background, --ink = text and borders, --a/--b/--c = light to dark accents */
 :root{--paper:#fefae0;--ink:#283618;--a:#e9c99a;--b:#dda15e;--c:#bc6c25;--card:#fffdf0}
 [data-theme=ocean]{--paper:#fdf0d5;--ink:#003049;--a:#b9d3e3;--b:#8fb4cc;--c:#c1121f;--card:#fff8ea}
 [data-theme=salmon]{--paper:#f8ebe4;--ink:#4a231d;--a:#f4c4b6;--b:#eda595;--c:#e58c7c;--card:#fdf5f0}
+
+/* BASICS: fonts, paper grain (the long url is a noise texture), links */
 *{box-sizing:border-box}
 body{margin:0;font:18px/1.65 "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
 a{color:inherit}a:focus-visible{outline:3px dashed var(--ink);outline-offset:6px}
+
+/* TOP BAR, then the chunky boxes, pill tags and page layout */
 header{background:var(--card);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px;border-bottom:5px solid var(--ink)}
 nav{display:flex;gap:14px;flex-wrap:wrap}
 .box,.pill,.card{border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 .box,.pill{display:inline-block;padding:4px 14px;font-weight:700;text-decoration:none;background:var(--a)}
-.logo{background:var(--lilac);font-size:1.4rem}
 .pill{border-radius:99px;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
 .pill:nth-child(even){background:var(--b)}
-.hero{padding:56px 20px}
 .wrap{max-width:880px;margin:auto}
 .row{display:flex;flex-wrap:wrap;gap:16px}
 h1{font-size:clamp(3rem,14vw,6.5rem);line-height:1;text-transform:uppercase;letter-spacing:.04em;margin:36px 0 20px;overflow-wrap:anywhere}
 h2{text-transform:uppercase;letter-spacing:.05em;margin:0 0 20px;line-height:1.2}
 section{padding:40px 20px}
+
+/* PROJECT CARDS. The grid fits as many columns as the screen allows */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
 .card{display:block;padding:20px;text-decoration:none;background:var(--card)}
 .card h3{margin:0;line-height:1.25}
@@ -33,21 +39,21 @@ img{max-width:100%;display:block;margin:0 0 24px;border:4px solid var(--ink)}
 p{white-space:pre-line}
 .card{display:flex;flex-direction:column}
 .card>a{text-decoration:none;flex:1}
+/* Small filter tags; aria-pressed=true means selected */
 .tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .tag{font:700 .8rem "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--a);border:3px solid var(--ink);padding:4px 10px;cursor:pointer}
 .tag[aria-pressed=true]{background:var(--c)}
-.tag:focus-visible,input:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
-input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:4px solid var(--ink);padding:10px 14px;margin-bottom:8px}
-.skills{min-height:160px;padding:24px;font-weight:700}
-.skills span{display:inline-block}
-.skills span:not(:last-child)::after{content:"•";margin:0 12px}
+.tag:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 [hidden]{display:none!important}
-h1.giant{font-size:clamp(3rem,15vw,9rem);text-align:center;margin:0;padding:28px 12px;border-bottom:4px solid var(--ink)}
+
+/* NAME BOX (.split) with the circles (.sun) beside it, plus buttons */
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border-bottom:4px solid var(--ink)}
 .split>div{padding:36px 20px}
 .split>.sun{min-height:220px;padding:0;background:radial-gradient(circle at 100% 100%,var(--c) 0 35%,var(--b) 35% 62%,var(--a) 62%)}
 .cta{background:var(--c);border-radius:99px;padding:8px 24px;color:var(--paper)}
 h2.centre{text-align:center}
+
+/* TAG DROPDOWN and SKILLS box */
 select{width:100%;font:700 1rem "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--card);border:4px solid var(--ink);border-radius:0;padding:10px;margin-bottom:4px}
 select:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 #picker{margin-bottom:28px}
@@ -58,42 +64,48 @@ select:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .intro{text-align:center;padding:40px 20px}
 .intro .row{justify-content:center}
 .mid{display:flex;flex-direction:column;justify-content:center}
+
+/* Cat logo, menu and the fish or cat at the bottom. Later rules override earlier ones */
 a.logo{background:none;border:0;box-shadow:none;text-decoration:none;font-size:2rem;font-weight:700;white-space:nowrap}
 header{padding:0 0 0 20px;border-bottom:2px solid var(--ink)}
 nav{gap:0;flex-wrap:wrap}
 nav .box{border:0;border-left:2px solid var(--ink);box-shadow:none;background:none;padding:18px 14px;text-transform:uppercase;font-size:.8rem}
-h1.giant{border-bottom-width:2px;letter-spacing:-.02em}
 footer{text-align:center;padding:48px 12px 40px;border-top:2px solid var(--ink)}
 footer.fish{font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",sans-serif;font-size:clamp(2.2rem,10vw,5rem);white-space:nowrap}
 footer.cat{white-space:pre;font-size:clamp(1.1rem,4.5vw,1.6rem);line-height:1.2;display:flex;justify-content:center}
+
+/* TOP TAGLINE and round circles */
 .banner{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;max-width:880px;margin:auto;padding:32px 20px}
 .banner h1{flex:1 1 300px;margin:0;font-size:clamp(2rem,7vw,3.6rem);line-height:1.1;letter-spacing:-.01em;text-transform:none}
 .rings{width:160px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle closest-side,var(--c) 0 38%,var(--b) 38% 68%,var(--a) 68% 100%)}
-.split{max-width:880px;margin:auto;border:0;border-top:2px solid var(--ink)}
+.split{max-width:880px;margin:auto;border:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .who{font-size:clamp(2.2rem,8vw,3.5rem)}
+/* Narrow screens (phones): circles go above your name */
 @media(max-width:719px){.split>.sun{order:-1}}
 </style>
 </head>
 <body>
+<!-- Empty containers: the script fills them in -->
 <header></header>
 <main><noscript><p style="padding:20px">This preview cannot run the page. Open it in a web browser.</p></noscript></main>
 <footer aria-hidden="true"></footer>
+<!-- Shows a helpful message if there is a typo -->
 <script>onerror = (m, f, line) => { onerror = null; document.querySelector("main").innerHTML = "<p style=padding:20px>The page has a typo near line " + line + ". Check for a missing quote or comma, or undo your last edit.</p>"; };</script>
+<!-- CONTENT: your words -->
 <script>
 // ===== EDIT YOUR TEXT BELOW =====
-// EDIT YOUR TEXT HERE. Keep the quotes and commas.
 // To add a picture or slide PNG: upload it next to this file and put its
 // name in images, e.g. images: ["slide1.png", "slide2.png"]
 const SITE = {
+  // Big sentence at the top
   tagline: "I make games and think about the people who play them.",
   // Bottom art: "fish" or "cat"
   bottom: "fish",
   art: { fish: "𓆝 𓆟 𓆞 𓆝 𓆟", cat: "               ／＞　 フ\n               | 　_　_| \n          ／` ミ＿xノ \n         /　　　　 |\n        /　 ヽ　　 ﾉ\n        │　　|　|　|\n／￣|　　 |　|　|\n(￣ヽ＿_ヽ_)__)\n＼二)" },
   // Colour theme: "olive", "ocean" or "salmon"
   theme: "olive",
-  initials: "YN",
+  // Your name, the pills under it and your About text
   name: "Your Name",
-  role: "Aspiring product manager",
   tags: ["Game dev", "Artist", "UX", "Marketing"],
   about: "I study computer science and business at the Open University and make indie games as a solo developer and artist.",
   // Keep only the skills you can give an example of
@@ -103,8 +115,11 @@ const SITE = {
     "Design": ["UI/UX design (Sketch, Figma, Adobe InDesign)", "Prototyping (Figma, InVision)", "User flow and IA mapping", "Design and development handoff", "Usability testing"],
     "Technology": ["Front end (HTML, CSS, JavaScript, jQuery)", "Back-end basics (Python, API design)", "Product analytics (SQL, Segment, Amplitude)", "AI/ML basics (BigML, RapidMiner)", "System architecture and data model design"]
   },
+  // Contact details. LinkedIn button is hidden while empty ""
   email: "you@example.com",
   linkedin: "",
+  // One line per project. id is its web address and must match writeups below.
+  // To add pictures, upload them and list them: images: ["slide1.png"]
   projects: [
     { id: "game", title: "Devoted Vampire", summary: "A dating sim I made. Add who it is for and what you did.", tags: ["Game design", "Art"], images: [] },
     { id: "ux", title: "University UX project", summary: "Add the problem, who had it and what you designed.", tags: ["UX", "University"], images: [] },
@@ -113,6 +128,7 @@ const SITE = {
   ],
   // The headings shown on every project page. Write under each, per project id.
   headings: ["The problem", "My role", "What I learned", "Choices I made", "Outcome and next steps"],
+  // Five quotes = the five headings, in order. Empty ones are hidden.
   writeups: {
     game: ["", "", "", "", ""],
     ux: ["", "", "", "", ""],
@@ -122,13 +138,19 @@ const SITE = {
 };
 // ===== STOP EDITING HERE =====
 </script>
+<!-- SCRIPT: turns your content into the page -->
 <script>
+// S is short for SITE. $ finds one element on the page.
 const S = SITE, $ = q => document.querySelector(q);
 document.documentElement.dataset.theme = S.theme || "olive";
+// Every tag used by any project, without repeats
 const allTags = [...new Set(S.projects.flatMap(p => p.tags || []))];
+// Tags the visitor has selected
 let picked = [];
+// Helpers that build the tag buttons and project images
 const chips = list => `<div class="tags">${list.map(t => `<button class="tag" data-tag="${t}" aria-pressed="${picked.includes(t)}">${t}</button>`).join("")}</div>`;
 const imgs = p => p.images.map((s, i) => `<img src="${s}" alt="${p.title}, image ${i + 1}">`).join("");
+// Redraws the dropdown and hides projects missing a selected tag
 function filter() {
   if (!$("#picker")) return;
   $("#picker").innerHTML = `<select id="pick" aria-label="Filter projects by tag"><option value="">Select a tag...</option>${allTags.filter(t => !picked.includes(t)).map(t => `<option>${t}</option>`).join("")}</select>${chips(allTags)}`;
@@ -140,7 +162,9 @@ function filter() {
   });
   $("#none").hidden = shown > 0;
 }
+// Choosing from the dropdown selects a tag
 addEventListener("change", e => { if (e.target.id === "pick" && e.target.value) { picked.push(e.target.value); filter(); } });
+// Clicking a tag turns it on or off
 addEventListener("click", e => {
   const t = e.target.dataset.tag;
   if (!t) return;
@@ -148,11 +172,15 @@ addEventListener("click", e => {
   if (location.hash !== "#projects") location.hash = "projects";
   filter();
 });
+// Builds the page. The part of the address after # decides which page shows
 function render() {
   const h = location.hash.slice(1);
+  // p is the chosen project, or nothing on the home page
   const p = S.projects.find(x => x.id === h);
   document.title = (p ? p.title + " | " : "") + S.name;
+  // Menu and cat logo (the svg numbers are the lines that draw it)
   $("header").innerHTML = `<a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 100 48" width="100" height="48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40L17 8M61 8L74 40M24 22l9-5M45 17l9 5M82 17c10-7 19 3 10 11l-9 12"/><path stroke-width="8" d="M29 31h.1M49 31h.1"/></svg></a><nav>${["about","projects","skills","contact"].map(x => `<a class="box" href="#${x}">${x[0].toUpperCase() + x.slice(1)}</a>`).join("")}</nav>`;
+  // "p ? A : B" means: show project page A, otherwise home page B
   $("main").innerHTML = p ? `
     <section class="wrap"><a class="box" href="#projects">Back to projects</a>
     <h1 style="font-size:clamp(2rem,8vw,3.5rem)">${p.title}</h1><p>${p.summary}</p>${imgs(p)}
@@ -163,12 +191,15 @@ function render() {
     <section class="wrap" id="projects"><h2 class="centre">Projects</h2><div id="picker"></div><p id="none" hidden>No project has all of those tags. Tap a selected tag to remove it.</p><div class="grid">${S.projects.map(x => `<div class="card project"><a href="#${x.id}">${x.images[0] ? `<img src="${x.images[0]}" alt="">` : ""}<h3>${x.title}</h3><p>${x.summary}</p></a>${chips(x.tags || [])}</div>`).join("")}</div></section>
     <section class="wrap" id="skills"><div class="box skillbox" style="display:block"><h2 class="centre">Skills</h2><div class="cols">${Object.entries(S.skills).map(([name, list]) => `<div><h3>${name}</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
     <section class="wrap intro" id="contact"><h2>Contact</h2><div class="row"><a class="box cta" href="mailto:${S.email}">Contact me ↗</a>${S.linkedin ? `<a class="box" href="${S.linkedin}">LinkedIn</a>` : ""}</div></section>`;
+  // Fish or cat at the bottom
   $("footer").textContent = S.art[S.bottom] || "";
   $("footer").className = S.bottom;
   filter();
+  // Scroll to the chosen section, or back to the top
   const el = !p && h && document.getElementById(h);
   el ? el.scrollIntoView() : scrollTo(0, 0);
 }
+// Rebuild when the address changes, and once when the page first loads
 addEventListener("hashchange", render); render();
 </script>
 </body>
