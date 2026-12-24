@@ -203,7 +203,7 @@ function render() {
   // "p ? A : B" means: show project page A, otherwise home page B
   $("main").innerHTML = p ? `
     <section class="wrap"><a class="box" href="#projects">Back to projects</a>
-    <h1 style="font-size:clamp(2rem,8vw,3.5rem)">${p.title}</h1><p>${p.summary}</p>${imgs(p)}
+    <h1 style="font-size:clamp(2rem,8vw,3.5rem)">${p.title}</h1><p>${p.summary}</p>${imgs(p)}<p>$p.post || ""}</p>
     ${S.headings.map((t, i) => S.writeups[p.id]?.[i] ? `<h2>${t}</h2><p>${S.writeups[p.id][i]}</p>` : "").join("")}${chips(p.tags || [])}</section>` : `
     <div class="banner"><div class="rings" aria-hidden="true"></div><h1>${S.tagline}</h1></div>
     <div class="split"><div class="mid"><h2 class="who">${S.name}</h2><div class="row">${S.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div></div><div class="sun"></div></div>
