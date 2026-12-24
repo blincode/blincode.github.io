@@ -66,6 +66,12 @@ h1.giant{border-bottom-width:2px;letter-spacing:-.02em}
 footer{text-align:center;padding:48px 12px 40px;border-top:2px solid var(--ink)}
 footer.fish{font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",sans-serif;font-size:clamp(2.2rem,10vw,5rem);white-space:nowrap}
 footer.cat{white-space:pre;font-size:clamp(1.1rem,4.5vw,1.6rem);line-height:1.2;display:flex;justify-content:center}
+.banner{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;max-width:880px;margin:auto;padding:32px 20px}
+.banner h1{flex:1 1 300px;margin:0;font-size:clamp(2rem,7vw,3.6rem);line-height:1.1;letter-spacing:-.01em;text-transform:none}
+.rings{width:160px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle closest-side,var(--c) 0 38%,var(--b) 38% 68%,var(--a) 68% 100%)}
+.split{max-width:880px;margin:auto;border:0;border-top:2px solid var(--ink)}
+.who{font-size:clamp(2.2rem,8vw,3.5rem)}
+@media(max-width:719px){.split>.sun{order:-1}}
 </style>
 </head>
 <body>
@@ -79,11 +85,12 @@ footer.cat{white-space:pre;font-size:clamp(1.1rem,4.5vw,1.6rem);line-height:1.2;
 // To add a picture or slide PNG: upload it next to this file and put its
 // name in images, e.g. images: ["slide1.png", "slide2.png"]
 const SITE = {
+  tagline: "I make games and think about the people who play them.",
   // Bottom art: "fish" or "cat"
-  bottom: "cat",
+  bottom: "fish",
   art: { fish: "𓆝 𓆟 𓆞 𓆝 𓆟", cat: "               ／＞　 フ\n               | 　_　_| \n          ／` ミ＿xノ \n         /　　　　 |\n        /　 ヽ　　 ﾉ\n        │　　|　|　|\n／￣|　　 |　|　|\n(￣ヽ＿_ヽ_)__)\n＼二)" },
   // Colour theme: "olive", "ocean" or "salmon"
-  theme: "ocean",
+  theme: "olive",
   initials: "YN",
   name: "Your Name",
   role: "Aspiring product manager",
@@ -150,8 +157,8 @@ function render() {
     <section class="wrap"><a class="box" href="#projects">Back to projects</a>
     <h1 style="font-size:clamp(2rem,8vw,3.5rem)">${p.title}</h1><p>${p.summary}</p>${imgs(p)}
     ${S.headings.map((t, i) => S.writeups[p.id]?.[i] ? `<h2>${t}</h2><p>${S.writeups[p.id][i]}</p>` : "").join("")}${chips(p.tags || [])}</section>` : `
-    <h1 class="giant">${S.name}</h1>
-    <div class="split"><div class="intro mid"><h2>${S.role}</h2><div class="row">${S.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div></div><div class="sun"></div></div>
+    <div class="banner"><div class="rings" aria-hidden="true"></div><h1>${S.tagline}</h1></div>
+    <div class="split"><div class="mid"><h2 class="who">${S.name}</h2><div class="row">${S.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div></div><div class="sun"></div></div>
     <section class="wrap" id="about"><h2>About</h2><p>${S.about}</p><a class="box cta" href="mailto:${S.email}">Contact me</a></section>
     <section class="wrap" id="projects"><h2 class="centre">Projects</h2><div id="picker"></div><p id="none" hidden>No project has all of those tags. Tap a selected tag to remove it.</p><div class="grid">${S.projects.map(x => `<div class="card project"><a href="#${x.id}">${x.images[0] ? `<img src="${x.images[0]}" alt="">` : ""}<h3>${x.title}</h3><p>${x.summary}</p></a>${chips(x.tags || [])}</div>`).join("")}</div></section>
     <section class="wrap" id="skills"><div class="box skillbox" style="display:block"><h2 class="centre">Skills</h2><div class="cols">${Object.entries(S.skills).map(([name, list]) => `<div><h3>${name}</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
